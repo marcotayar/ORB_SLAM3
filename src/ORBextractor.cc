@@ -1137,6 +1137,9 @@ namespace ORB_SLAM3
             Mat desc = cv::Mat(nkeypointsLevel, 32, CV_8U);
             computeDescriptors(workingMat, keypoints, desc, pattern);
 
+            // Release temporary buffer to reduce peak RAM
+            workingMat.release();
+
             offset += nkeypointsLevel;
 
 
