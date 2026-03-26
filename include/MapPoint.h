@@ -108,7 +108,7 @@ public:
     MapPoint();
 
     MapPoint(const Eigen::Vector3f &Pos, KeyFrame* pRefKF, Map* pMap);
-    MapPoint(const float invDepth, cv::Point2f uv_init, KeyFrame* pRefKF, KeyFrame* pHostKF, Map* pMap);
+    MapPoint(const double invDepth, cv::Point2f uv_init, KeyFrame* pRefKF, KeyFrame* pHostKF, Map* pMap);
     MapPoint(const Eigen::Vector3f &Pos,  Map* pMap, Frame* pFrame, const int &idxF);
 
     void SetWorldPos(const Eigen::Vector3f &Pos);
@@ -198,9 +198,9 @@ public:
 
 
    // Fopr inverse depth optimization
-    float mInvDepth;
-    float mInitU;
-    float mInitV;
+    double mInvDepth;
+    double mInitU;
+    double mInitV;
     KeyFrame* mpHostKF;
 
     static std::mutex mGlobalMutex;

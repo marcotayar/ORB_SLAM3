@@ -55,7 +55,7 @@ MapPoint::MapPoint(const Eigen::Vector3f &Pos, KeyFrame *pRefKF, Map* pMap):
     mnId=nNextId++;
 }
 
-MapPoint::MapPoint(const float invDepth, cv::Point2f uv_init, KeyFrame* pRefKF, KeyFrame* pHostKF, Map* pMap):
+MapPoint::MapPoint(const double invDepth, cv::Point2f uv_init, KeyFrame* pRefKF, KeyFrame* pHostKF, Map* pMap):
     mnFirstKFid(pRefKF->mnId), mnFirstFrame(pRefKF->mnFrameId), nObs(0), mnTrackReferenceForFrame(0),
     mnLastFrameSeen(0), mnBALocalForKF(0), mnFuseCandidateForKF(0), mnLoopPointForKF(0), mnCorrectedByKF(0),
     mnCorrectedReference(0), mnBAGlobalForKF(0), mpRefKF(pRefKF), mnVisible(1), mnFound(1), mbBad(false),
@@ -63,8 +63,8 @@ MapPoint::MapPoint(const float invDepth, cv::Point2f uv_init, KeyFrame* pRefKF, 
     mnOriginMapId(pMap->GetId())
 {
     mInvDepth=invDepth;
-    mInitU=uv_init.x;
-    mInitV=uv_init.y;
+    mInitU=(double)uv_init.x;
+    mInitV=(double)uv_init.y;
     mpHostKF = pHostKF;
 
     mNormalVector.setZero();
