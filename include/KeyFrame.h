@@ -315,7 +315,7 @@ public:
     long unsigned int mnId;
     const long unsigned int mnFrameId;
 
-    const double mTimeStamp;
+    const float mTimeStamp;  // Changed from double to float for memory savings
 
     // Grid (to speed up feature matching)
     const int mnGridCols;
