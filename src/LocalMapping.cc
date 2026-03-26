@@ -915,7 +915,7 @@ void LocalMapping::KeyFrameCulling()
     else if (mbMonocular)
         redundant_th = 0.9;
     else
-        redundant_th = 0.5;  // Aggressive for stereo-inertial
+        redundant_th = 0.45;  // More aggressive for stereo-inertial
 
     const bool bInitImu = mpAtlas->isImuInitialized();
     int count=0;
