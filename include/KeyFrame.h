@@ -195,6 +195,9 @@ class KeyFrame
 public:
     EIGEN_MAKE_ALIGNED_OPERATOR_NEW
     KeyFrame();
+    // Move semantics optimization: accept rvalue reference to transfer ownership
+    KeyFrame(Frame&& F, Map* pMap, KeyFrameDatabase* pKFDB);
+    // Original lvalue reference constructor for cases where Frame is still used after KF creation
     KeyFrame(Frame &F, Map* pMap, KeyFrameDatabase* pKFDB);
 
     // Pose functions
