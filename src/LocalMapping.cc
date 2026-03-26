@@ -353,7 +353,7 @@ void LocalMapping::MapPointCulling()
     if(mbMonocular)
         nThObs = 2;
     else
-        nThObs = 3;
+        nThObs = 2;  // More aggressive for stereo-inertial
     const int cnThObs = nThObs;
 
     int borrar = mlpRecentAddedMapPoints.size();
