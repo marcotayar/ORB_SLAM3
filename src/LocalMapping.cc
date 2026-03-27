@@ -911,11 +911,11 @@ void LocalMapping::KeyFrameCulling()
 
     float redundant_th;
     if(!mbInertial)
-        redundant_th = 0.9;
+        redundant_th = 0.7;  // Reduced from 0.9 to save more RAM
     else if (mbMonocular)
-        redundant_th = 0.9;
+        redundant_th = 0.7;  // Reduced from 0.9 to save more RAM
     else
-        redundant_th = 0.5;
+        redundant_th = 0.5;  // Kept at 0.5 for inertial
 
     const bool bInitImu = mpAtlas->isImuInitialized();
     int count=0;
