@@ -81,11 +81,11 @@ IMU.Frequency: 200.0
 # ORB Parameters
 #--------------------------------------------------------------------------------------------
 
-# ORB Extractor: Number of features per image (further reduced to save RAM)
-ORBextractor.nFeatures: 600
+# ORB Extractor: Number of features per image (reduced from 1200 to improve ATE)
+ORBextractor.nFeatures: 800
 
-# ORB Extractor: Scale factor between levels in the scale pyramid 	
-ORBextractor.scaleFactor: 1.2
+# ORB Extractor: Scale factor between levels in the scale pyramid (reduced to save RAM)
+ORBextractor.scaleFactor: 1.15
 
 # ORB Extractor: Number of levels in the scale pyramid	
 ORBextractor.nLevels: 8
