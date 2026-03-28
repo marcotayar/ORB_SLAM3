@@ -20,6 +20,12 @@
 #include "Converter.h"
 #include "ImuTypes.h"
 #include<mutex>
+#include <boost/archive/binary_oarchive.hpp>
+#include <boost/archive/binary_iarchive.hpp>
+#include <sstream>
+#include <iomanip>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 namespace ORB_SLAM3
 {
@@ -1008,6 +1014,63 @@ void KeyFrame::PostLoad(map<long unsigned int, KeyFrame*>& mpKFid, map<long unsi
     UpdateBestCovisibles();
 }
 
+// Archive KeyFrame to disk
+bool KeyFrame::Archive(const std::string& saveDir)
+{
+    // Log archiving attempt
+    cout << "[KF Archive] Attempting to archive KF " << mnId << " to " << saveDir << flush;
+    cout << "[KF Archive] Saving to: " << filename << flush;
+
+    // Use system mkdir to create directory
+    system(("mkdir -p " + saveDir).c_str());
+
+    // Create file name with KF ID
+    std::ostringstream oss;
+    oss << saveDir << "/kf_" << std::setfill('0') << std::setw(8) << mnId << ".kfr";
+    std::string filename = oss.str();
+
+    // Save using boost::serialization
+    try {
+        std::ofstream ofs(filename, std::ios::binary);
+        if(!ofs.is_open()){
+            cerr << "Cannot open file for archiving: " << filename << endl;
+            return false;
+        }
+
+        boost::archive::binary_oarchive oa(ofs);
+        oa << *this;
+
+        ofs.close();
+        cout << "Successfully archived KF " << mnId << endl;
+        return true;
+    } catch(const std::exception& e){
+        cerr << "Error archiving KeyFrame: " << e.what() << endl;
+        return false;
+    }
+}
+
+void KeyFrame::PreSaveArchive()
+{
+    // Call existing PreSave
+    set<KeyFrame*> emptySpKF, emptySpMP;
+    vector<GeometricCamera*> emptySpCam;
+    PreSave(emptySpKF, emptySpMP, emptySpCam);
+
+    // Additional preparation if needed
+    // For archiving, we need to save references to other KFs and MPs
+}
+
+void KeyFrame::PostLoadArchive(map<long unsigned int, KeyFrame*>& mpKFid)
+{
+    // Call existing PostLoad
+    map<long unsigned int, MapPoint*> emptyMpMp;
+    map<unsigned int, GeometricCamera*> emptyMpCam;
+    PostLoad(mpKFid, emptyMpMp, emptyMpCam);
+
+    // Mark as archived
+    mbToBeErased = false;  // Don't erase from memory
+    mbNotErase = true;
+}
 bool KeyFrame::ProjectPointDistort(MapPoint* pMP, cv::Point2f &kp, float &u, float &v)
 {
 
